@@ -41,6 +41,8 @@ A pessoa digita o termo no campo de busca da página inicial ou da própria tela
 - **RN-05** — Sem termo e sem categoria, o resultado traz todos os produtos de categorias ativas.
 
   Incluindo uma segunda linha para testar a edição.
+
+  Mais uma linha.
 - **RN-06** — Filtrar por categoria de primeiro nível inclui seus produtos diretos e os das suas subcategorias, sempre respeitando RN-03 e o termo de busca, sem duplicar produtos. Filtrar por subcategoria inclui somente os produtos dela.
 - **RN-07** — O filtro lista categorias de primeiro nível ativas e subcategorias ativas, estas logo abaixo da superior com o caminho "Cozinha › Canecas". Superior inativa não é opção selecionável, mas suas subcategorias ativas continuam listadas com o caminho completo. Os nomes de primeiro nível e os de suas subcategorias seguem ordem A–Z em cada grupo; o caminho também identifica a categoria nos resultados quando for subcategoria.
 
@@ -245,6 +247,7 @@ A contagem está pendente e deve nascer da análise desta funcionalidade via CT,
 
 | Data | Autor | Tipo | Descrição |
 |---|---|---|---|
+| 2026-12-30 | Editor Docqui | Editado | Editor Docqui: Regras de negócio. |
 | 2026-12-30 | Editor Docqui | Editado | Editor Docqui: Regras de negócio. |
 | 2026-10-18 | Claude | N3 criado | Busca de produtos da vitrine do ticket fictício STRY0013175, com filtros, colunas, regras e cenários; gates sem aprovação e contagem pendente. |
 | 2026-10-18 | Claude | Ajuste | Seções reordenadas: a Superfície vai para antes da seção Comportamento de tela e a Origem vai para antes da seção Changelog. Nenhuma regra, cenário ou campo muda. |
