@@ -984,6 +984,9 @@
       color: var(--text-main);
       line-height: 1.6;
     }
+    .rn-body > *, .desc-body > * { margin: 0 0 8px; }
+    .rn-body > *:last-child, .desc-body > *:last-child { margin-bottom: 0; }
+    .rn-body :is(ul, ol), .desc-body :is(ul, ol) { padding-left: 22px; }
 
     .rn-tag {
       display: inline-block;
@@ -2688,7 +2691,8 @@
           let text = m[2];
           // Destaque de tags de sistemas/dicionários
           text = text.replace(/`([A-Z0-9_\-]+)`/g, '<span class="rn-tag">$1</span>');
-          text = marked.parseInline(text);
+          // Parágrafos e subitens da regra vêm recuados em 2 espaços dentro do item.
+          text = marked.parse(text.replace(/^ {1,2}/gm, ''), { breaks: true });
 
           cards += `
             <div class="rn-card">
@@ -2926,13 +2930,13 @@
               Descrição
             </h2>
           </div>
-          <p style="font-size: 14px; color: var(--text-main); line-height: 1.6; margin-bottom: ${naoFazText ? '10px' : '0'};">
-            ${marked.parseInline(descText)}
-          </p>
+          <div class="desc-body" style="font-size: 14px; color: var(--text-main); line-height: 1.6; margin-bottom: ${naoFazText ? '10px' : '0'};">
+            ${marked.parse(descText, { breaks: true })}
+          </div>
           ${naoFazText ? `
-            <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
-              <strong style="color: var(--text-main);">Não faz:</strong> ${marked.parseInline(naoFazText)}
-            </p>
+            <div class="desc-body" style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
+              ${marked.parse(`<strong style="color: var(--text-main);">Não faz:</strong> ${naoFazText}`, { breaks: true })}
+            </div>
           ` : ''}
         </div>
       </div>
@@ -3083,13 +3087,13 @@
                 Descrição
               </h2>
             </div>
-            <p style="font-size: 14px; color: var(--text-main); line-height: 1.6; margin-bottom: ${naoFazText ? '10px' : '0'};">
-              ${marked.parseInline(descText)}
-            </p>
+            <div class="desc-body" style="font-size: 14px; color: var(--text-main); line-height: 1.6; margin-bottom: ${naoFazText ? '10px' : '0'};">
+              ${marked.parse(descText, { breaks: true })}
+            </div>
             ${naoFazText ? `
-              <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
-                <strong style="color: var(--text-main);">Não faz:</strong> ${marked.parseInline(naoFazText)}
-              </p>
+              <div class="desc-body" style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">
+                ${marked.parse(`<strong style="color: var(--text-main);">Não faz:</strong> ${naoFazText}`, { breaks: true })}
+              </div>
             ` : ''}
           </div>
         ` : ''}
@@ -3213,8 +3217,8 @@
                 Descrição
               </h2>
             </div>
-            <div style="font-size: 14px; color: var(--text-main); line-height: 1.6;">
-              ${marked.parse(descText)}
+            <div class="desc-body" style="font-size: 14px; color: var(--text-main); line-height: 1.6;">
+              ${marked.parse(descText, { breaks: true })}
             </div>
           </div>
         ` : ''}
