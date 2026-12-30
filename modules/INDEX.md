@@ -1,4 +1,4 @@
-<!-- docqui: 7.0.0 | prompt: MIGRA_NIVEIS | atualizado: 2026-10-21 -->
+<!-- docqui: 7.2.0 | prompt: PROMPT_1A_N1_negocio | atualizado: 2026-12-30 -->
 # Índice geral de módulos — Loja ACME
 > Exemplo preenchido de requisitos: 25 das 31 funcionalidades especificadas, com o CP1 e o CP2 aprovados por Andro Márcio em 2026-10-21; a contagem ainda não foi revisada.
 
@@ -10,6 +10,7 @@
 | [Vitrine](vitrine/README.md) | VIT | `modules/vitrine/` | Destaques, busca e página do produto | 2 especificados (Navegação, Destaques) | Didático — 7 de 8 funcionalidades especificadas |
 | [Vendas](vendas/README.md) | VND | `modules/vendas/` | Carrinho, checkout e gestão de pedidos | 3 especificados (Carrinho, Checkout, Gestão de Pedidos) | Didático — 7 de 8 funcionalidades especificadas |
 | [Administração](administracao/README.md) | ADM | `modules/administracao/` | Usuários e faixas de frete | 2 especificados (Usuários, Faixas de Frete) | Didático — 10 de 10 funcionalidades especificadas |
+| [Clientes](clientes/README.md) | CLI | `modules/clientes/` | Cadastro dos clientes da Loja ACME | 1 planejado (Cadastro de Clientes) | Rascunho — domínio recém incluído |
 
 ## Rastreabilidade: ticket → spec → código
 

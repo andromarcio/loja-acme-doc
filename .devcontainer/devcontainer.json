@@ -1,0 +1,17 @@
+// Editor Docqui no GitHub Codespaces: o ambiente nasce nesta instância, e o editor vem do repositório do engine (privado).
+{
+  "name": "Editor Docqui",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "customizations": {
+    "codespaces": {
+      // o editor ainda mora no repositório do engine; o GitHub pede esta autorização, só de leitura, ao criar o ambiente
+      "repositories": { "andromarcio/docqui-caixa-engine": { "permissions": { "contents": "read" } } }
+    },
+    "vscode": { "settings": { "workbench.startupEditor": "none" } }
+  },
+  "forwardPorts": [8787],
+  "portsAttributes": { "8787": { "label": "Editor Docqui", "onAutoForward": "openBrowser" } },
+  "postStartCommand": "bash .devcontainer/editor.sh",
+  // ao abrir o VS Code, o endereço do editor aparece no terminal: serve quando o navegador bloqueia a nova aba
+  "postAttachCommand": "bash .devcontainer/editor.sh acompanha"
+}
