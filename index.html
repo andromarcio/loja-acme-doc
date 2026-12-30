@@ -984,6 +984,9 @@
       color: var(--text-main);
       line-height: 1.6;
     }
+    .rn-body > * { margin: 0 0 8px; }
+    .rn-body > *:last-child { margin-bottom: 0; }
+    .rn-body ul, .rn-body ol { padding-left: 22px; }
 
     .rn-tag {
       display: inline-block;
@@ -2688,7 +2691,8 @@
           let text = m[2];
           // Destaque de tags de sistemas/dicionários
           text = text.replace(/`([A-Z0-9_\-]+)`/g, '<span class="rn-tag">$1</span>');
-          text = marked.parseInline(text);
+          // Parágrafos e subitens da regra vêm recuados em 2 espaços dentro do item.
+          text = marked.parse(text.replace(/^ {1,2}/gm, ''), { breaks: true });
 
           cards += `
             <div class="rn-card">
