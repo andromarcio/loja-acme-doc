@@ -12,8 +12,12 @@ if ! responde; then
   elif ! git clone -q --depth 1 --branch "$ramo" "$origem" "$engine"; then
     echo "Não deu para baixar o editor. Ele fica num repositório privado: ao criar o Codespace, é preciso autorizar o acesso ao docqui-caixa-engine."; exit 1
   fi
+  editor="$engine/docs/propostas/editor"   # o assistente (GitHub Copilot) é a única parte com instalação; sem ela, o editor abre do mesmo jeito
+  if [ -f "$editor/package-lock.json" ] && [ ! "$editor/node_modules/.package-lock.json" -nt "$editor/package-lock.json" ]; then
+    echo "Instalando o assistente..."; (cd "$editor" && npm ci --silent --no-audit --no-fund) || echo "Não deu para instalar o assistente; o editor funciona sem ele."
+  fi
   git -C "$instancia" fetch -q origin "+refs/heads/main:refs/remotes/origin/main" || true   # o editor compara a branch com a main
-  setsid nohup node "$engine/docs/propostas/editor/server.mjs" "$instancia" "$porta" > "$log" 2>&1 < /dev/null &
+  setsid nohup node "$editor/server.mjs" "$instancia" "$porta" > "$log" 2>&1 < /dev/null &
   for _ in $(seq 1 30); do if responde; then break; fi; sleep 1; done
 fi
 if ! responde; then echo "O editor não iniciou. Registro em $log:"; cat "$log"; exit 1; fi
