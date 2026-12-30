@@ -1,4 +1,4 @@
-<!-- docqui: 7.0.0 | prompt: MIGRA_NIVEIS | atualizado: 2026-10-23 -->
+<!-- docqui: 7.2.0 | prompt: EDITOR | atualizado: 2026-12-30 -->
 ---
 id: VIT-NAV-02
 agrupamento_funcional: VIT-NAV
@@ -39,10 +39,10 @@ A pessoa digita o termo no campo de busca da página inicial ou da própria tela
 - **RN-03** — Só aparecem produtos cuja categoria diretamente vinculada está ativa. A situação da superior não se propaga: superior inativa não oculta produtos de subcategorias ativas nem altera a situação delas; subcategoria inativa nunca expõe seus produtos, mesmo com superior ativa. → ver N1 Vitrine: Regras transversais de negócio: 1
 - **RN-04** — Produto com quantidade em estoque zero aparece com o selo de esgotado. → ver N1 Vitrine: Regras transversais de negócio: 2
 - **RN-05** — Sem termo e sem categoria, o resultado traz todos os produtos de categorias ativas.
+
+  Incluindo uma segunda linha para testar a edição.
 - **RN-06** — Filtrar por categoria de primeiro nível inclui seus produtos diretos e os das suas subcategorias, sempre respeitando RN-03 e o termo de busca, sem duplicar produtos. Filtrar por subcategoria inclui somente os produtos dela.
 - **RN-07** — O filtro lista categorias de primeiro nível ativas e subcategorias ativas, estas logo abaixo da superior com o caminho "Cozinha › Canecas". Superior inativa não é opção selecionável, mas suas subcategorias ativas continuam listadas com o caminho completo. Os nomes de primeiro nível e os de suas subcategorias seguem ordem A–Z em cada grupo; o caminho também identifica a categoria nos resultados quando for subcategoria.
-
-**Decisão proposta para STRY0013205 (sem aval da PO)**: o filtro lista as subcategorias para refinar a busca, inclusive quando a superior está inativa. A elegibilidade do produto depende apenas da situação da categoria diretamente vinculada, sem inativação em cascata.
 
 ## Cenários
 
@@ -245,6 +245,7 @@ A contagem está pendente e deve nascer da análise desta funcionalidade via CT,
 
 | Data | Autor | Tipo | Descrição |
 |---|---|---|---|
+| 2026-12-30 | Editor Docqui | Editado | Editor Docqui: Regras de negócio. |
 | 2026-10-18 | Claude | N3 criado | Busca de produtos da vitrine do ticket fictício STRY0013175, com filtros, colunas, regras e cenários; gates sem aprovação e contagem pendente. |
 | 2026-10-18 | Claude | Ajuste | Seções reordenadas: a Superfície vai para antes da seção Comportamento de tela e a Origem vai para antes da seção Changelog. Nenhuma regra, cenário ou campo muda. |
 | 2026-10-20 | Docqui Caixa | Terminologia | Adoção de AIMM; histórico e chave preservados. |
