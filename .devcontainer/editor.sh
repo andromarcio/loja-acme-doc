@@ -23,3 +23,5 @@ fi
 if ! responde; then echo "O editor não iniciou. Registro em $log:"; cat "$log"; exit 1; fi
 if [ -n "${CODESPACE_NAME:-}" ]; then url="https://$CODESPACE_NAME-$porta.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"; else url="http://localhost:$porta"; fi
 printf '\n  Editor Docqui pronto. Abra (Ctrl ou Cmd + clique):\n\n  %s\n\n' "$url"
+# O Codespace desliga sem atividade, e trabalhar só no editor não conta. A saída do terminal conta: este acompanha o registro, onde o editor anota quando está em uso.
+if [ "${1:-}" = acompanha ]; then echo "  Deixe esta aba aberta enquanto trabalha no editor: ela mantém o ambiente ligado."; echo; exec tail -n 0 -F "$log"; fi
