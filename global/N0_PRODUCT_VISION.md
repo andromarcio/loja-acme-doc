@@ -1,4 +1,4 @@
-<!-- docqui: 7.0.0 | prompt: MIGRA_NIVEIS | atualizado: 2026-10-21 -->
+<!-- docqui: 7.2.0 | prompt: PROMPT_1A_N1_negocio | atualizado: 2026-12-30 -->
 # Visão de Produto: Loja ACME
 > **Nível 0** - Visão de Produto - `LACME`
 
@@ -89,6 +89,7 @@ Encontrar o produto na vitrine e comprar em poucos passos, com o valor do frete 
 | Vitrine | VIT | O que o visitante vê: destaques, busca e página do produto |
 | Vendas | VND | Carrinho, checkout e gestão dos pedidos |
 | Administração | ADM | Usuários da loja e faixas de frete |
+| Clientes | CLI | Cadastro dos clientes da Loja ACME |
 
 ---
 
@@ -113,6 +114,7 @@ Encontrar o produto na vitrine e comprar em poucos passos, com o valor do frete 
 
 | Data | Autor | Tipo | Descrição |
 |---|---|---|---|
+| 2026-12-30 | Claude | N0 atualizado | Incluído o domínio Clientes (CLI) na visão preliminar. |
 | 2026-10-21 | Docqui Caixa | Terminologia | Níveis em português: Domínio, Agrupamento Funcional e Funcionalidade; histórico preservado. |
 | 2026-10-18 | Claude | N0 atualizado | Entram Vitrine e Administração entre os Major Feature Sets, as personas Visitante, Gestor de catálogo e Administrador e o novo escopo (vitrine, categorias, carrinho, gestão de pedidos, usuários e faixas de frete). Objetivos e KPIs não mudam; sem aprovação atribuída. |
 | 2026-10-14 | Copilot | N0 criado | Visão didática baseada no roteiro do simulador, sem aprovação atribuída à PO fictícia. |
